@@ -111,3 +111,64 @@ test('report evidence upload is private, owner-bound, and image-only', async () 
     { contentType: 'image/png' },
   ));
 });
+
+test('business claims require venue, owner identity, and pending state', async () => {
+  const alice = env.authenticatedContext('alice').firestore();
+  const bob = env.authenticatedContext('bob').firestore();
+  const claim = {
+    ownerId: 'alice', venueId: 'venue-1',
+    relationshipEvidence: 'I manage this venue and can provide records.',
+    state: 'pending', createdAt: serverTimestamp(),
+  };
+  await assertSucceeds(setDoc(doc(alice, 'businessClaims/alice_venue-1'), claim));
+  await assertFails(setDoc(doc(bob, 'businessClaims/bob_venue-1'), claim));
+  await assertFails(setDoc(doc(alice, 'businessClaims/alice_missing'), {
+    ...claim, venueId: 'missing',
+  }));
+  await assertFails(getDoc(doc(bob, 'businessClaims/alice_venue-1')));
+  await assertFails(updateDoc(doc(alice, 'businessClaims/alice_venue-1'), {
+    state: 'approved',
+  }));
+});
+
+test('only admin can approve a claim; approved owner may submit pending update', async () => {
+  const admin = env.authenticatedContext('admin', { admin: true }).firestore();
+  const alice = env.authenticatedContext('alice').firestore();
+  const bob = env.authenticatedContext('bob').firestore();
+  await assertSucceeds(updateDoc(doc(admin, 'businessClaims/alice_venue-1'), {
+    state: 'approved', reviewerId: 'admin', reviewedAt: serverTimestamp(),
+    reviewNotes: 'Ownership documents checked.',
+  }));
+  const update = {
+    ownerId: 'alice', venueId: 'venue-1', feature: 'Ramp',
+    observation: 'available', notes: 'Ramp near the front entrance.',
+    state: 'pending', createdAt: serverTimestamp(),
+  };
+  await assertSucceeds(setDoc(doc(alice, 'businessUpdates/update-1'), update));
+  await assertFails(setDoc(doc(bob, 'businessUpdates/update-2'), update));
+  await assertFails(setDoc(doc(alice, 'businessUpdates/update-3'), {
+    ...update, state: 'approved',
+  }));
+  await assertFails(updateDoc(doc(alice, 'businessUpdates/update-1'), {
+    state: 'approved',
+  }));
+});
+
+test('content report is owner-private and admin resolves it with an audit reason', async () => {
+  const alice = env.authenticatedContext('alice').firestore();
+  const bob = env.authenticatedContext('bob').firestore();
+  const admin = env.authenticatedContext('admin', { admin: true }).firestore();
+  await assertSucceeds(setDoc(doc(alice, 'contentReports/content-1'), {
+    ownerId: 'alice', title: 'Incorrect venue photo',
+    reason: 'This photo does not show the named venue.',
+    targetId: 'venue-1', state: 'pending', createdAt: serverTimestamp(),
+  }));
+  await assertFails(getDoc(doc(bob, 'contentReports/content-1')));
+  await assertFails(updateDoc(doc(alice, 'contentReports/content-1'), {
+    state: 'resolved',
+  }));
+  await assertSucceeds(updateDoc(doc(admin, 'contentReports/content-1'), {
+    state: 'resolved', reviewerId: 'admin', reviewedAt: serverTimestamp(),
+    reviewNotes: 'Removed the mismatched photo reference.',
+  }));
+});

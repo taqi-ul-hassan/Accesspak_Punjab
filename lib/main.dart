@@ -6,8 +6,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:latlong2/latlong.dart';
@@ -30,6 +32,17 @@ import 'features/directory/domain/venue.dart';
 import 'features/venues/venue_sections.dart';
 import 'features/discovery/category_nearby_screens.dart';
 import 'features/contribute/contribution_journey.dart';
+import 'features/location/location_service.dart';
+import 'features/community/community_flows.dart';
+import 'features/community/local_community_repository.dart';
+import 'features/profile/profile_flows.dart';
+import 'features/business/business_workflow.dart';
+import 'features/business/firestore_business_repository.dart';
+import 'features/admin/admin_dashboard.dart';
+import 'features/admin/firestore_admin_repository.dart';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 export 'app/navigation.dart';
 export 'app/theme.dart';
 export 'features/directory/data/local_directory.dart';
@@ -80,6 +93,21 @@ Future<String> saveVenueContribution(VenueContributionDraft draft) async {
   });
   await Db.box.put('venueContributions', existing);
   return id;
+}
+
+LocalCommunityRepository get localCommunity => LocalCommunityRepository(Db.box);
+
+List<Map<String, dynamic>> readLocalReviews() => localCommunity.reviews;
+
+List<Map<String, dynamic>> readPlaceSubmissions() =>
+    (Db.box.get('venueContributions', defaultValue: []) as List)
+        .map((item) => Map<String, dynamic>.from(item as Map))
+        .toList();
+
+Future<String> saveCommunityReview(String venueId, String body) async {
+  final venue = Db.places.where((p) => p['id'] == venueId).firstOrNull;
+  if (venue == null) throw const FormatException('Place not found.');
+  return localCommunity.submitReview(venueId, venue['name'] as String, body);
 }
 
 void main() async {
@@ -187,9 +215,86 @@ class _AccessPak extends State<AccessPak> {
       ? UnconfiguredAuthRepository()
       : FirebaseAccountRepository(FirebaseAuth.instance);
 
+  late final GoRouter router = GoRouter(
+    initialLocation: entered ? '/' : '/welcome',
+    routes: [
+      GoRoute(
+        path: '/welcome',
+        builder: (context, state) => OnboardingFlow(
+          auth: auth,
+          onGuest: enterDirectory,
+          onAuthenticated: enterDirectory,
+          onLanguageChanged: selectLanguage,
+        ),
+      ),
+      GoRoute(path: '/', builder: (context, state) => const HomeShell()),
+      GoRoute(path: '/places', builder: (context, state) => const Explore()),
+      GoRoute(
+        path: '/venue/:id',
+        builder: (context, state) => Details(state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/business',
+        builder: (context, state) => FirebaseRuntime.mode == CloudMode.localOnly
+            ? const Scaffold(
+                body: Center(
+                  child: Text(
+                    'Business accounts require a configured cloud service.',
+                  ),
+                ),
+              )
+            : BusinessDashboardScreen(
+                repository: FirestoreBusinessWorkflowRepository(
+                  auth: FirebaseAuth.instance,
+                  firestore: FirebaseFirestore.instance,
+                ),
+                venues: Db.places
+                    .map(
+                      (place) => BusinessVenue(
+                        place['id'] as String,
+                        place['name'] as String,
+                        place['city'] as String? ?? '',
+                        checklistFor(place),
+                      ),
+                    )
+                    .toList(growable: false),
+              ),
+      ),
+      GoRoute(
+        path: '/admin',
+        builder: (context, state) => FirebaseRuntime.mode == CloudMode.localOnly
+            ? const Scaffold(
+                body: Center(
+                  child: Text(
+                    'Administration requires a configured cloud service.',
+                  ),
+                ),
+              )
+            : AdminDashboard(
+                repository: FirestoreAdminRepository(
+                  auth: FirebaseAuth.instance,
+                  firestore: FirebaseFirestore.instance,
+                ),
+              ),
+      ),
+    ],
+    redirect: (context, state) {
+      if (!entered && state.matchedLocation != '/welcome') return '/welcome';
+      if (entered && state.matchedLocation == '/welcome') return '/';
+      return null;
+    },
+  );
+
+  @override
+  void dispose() {
+    router.dispose();
+    super.dispose();
+  }
+
   void enterDirectory() {
     Db.box.put('onboardingDone', true);
     setState(() => entered = true);
+    router.go('/');
   }
 
   void selectLanguage(String language) {
@@ -207,7 +312,7 @@ class _AccessPak extends State<AccessPak> {
     },
     child: ValueListenableBuilder<Box>(
       valueListenable: Db.box.listenable(),
-      builder: (context, box, _) => MaterialApp(
+      builder: (context, box, _) => MaterialApp.router(
         title: 'AccessPak Punjab',
         debugShowCheckedModeBanner: false,
         theme: accessPakTheme(box.get('dark', defaultValue: false) == true),
@@ -227,14 +332,7 @@ class _AccessPak extends State<AccessPak> {
             ),
           ),
         ),
-        home: entered
-            ? const HomeShell()
-            : OnboardingFlow(
-                auth: auth,
-                onGuest: enterDirectory,
-                onAuthenticated: enterDirectory,
-                onLanguageChanged: selectLanguage,
-              ),
+        routerConfig: router,
       ),
     ),
   );

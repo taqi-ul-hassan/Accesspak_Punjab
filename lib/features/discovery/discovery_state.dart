@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../location/location_service.dart';
+
 class DiscoveryState {
   const DiscoveryState({
     this.query = '',
@@ -7,6 +9,7 @@ class DiscoveryState {
     this.category = 'All',
     this.requiredFacilities = const {},
     this.selectedVenueId,
+    this.currentLocation,
   });
 
   final String query;
@@ -14,6 +17,7 @@ class DiscoveryState {
   final String category;
   final Set<String> requiredFacilities;
   final String? selectedVenueId;
+  final LocationFix? currentLocation;
 
   DiscoveryState copyWith({
     String? query,
@@ -21,6 +25,7 @@ class DiscoveryState {
     String? category,
     Set<String>? requiredFacilities,
     String? selectedVenueId,
+    LocationFix? currentLocation,
     bool clearSelection = false,
   }) => DiscoveryState(
     query: query ?? this.query,
@@ -30,6 +35,7 @@ class DiscoveryState {
     selectedVenueId: clearSelection
         ? null
         : selectedVenueId ?? this.selectedVenueId,
+    currentLocation: currentLocation ?? this.currentLocation,
   );
 }
 
@@ -52,6 +58,9 @@ class DiscoveryController extends Notifier<DiscoveryState> {
   );
 
   void selectVenue(String id) => state = state.copyWith(selectedVenueId: id);
+
+  void setCurrentLocation(LocationFix position) =>
+      state = state.copyWith(currentLocation: position);
 }
 
 final discoveryProvider = NotifierProvider<DiscoveryController, DiscoveryState>(

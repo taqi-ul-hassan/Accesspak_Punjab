@@ -1,6 +1,8 @@
 # Implementation status
 
-Updated 2026-12-16. Status describes the active application. IN PROGRESS means a usable subset exists and the full specification remains open. No screen has complete backend, localization, accessibility, and test evidence.
+Updated 2026-12-18. Status describes the active application. IN PROGRESS means a usable subset exists and the full specification remains open. No screen has complete backend, localization, accessibility, and test evidence.
+
+The business and administration flows have Firestore adapters and emulator-tested authorization rules, but remain opt-in and require trusted accounts. The per-row backend cells below are conservative acceptance statuses, not an indication that no repository code exists. The leaderboard and badges still have no active screen.
 
 | ID | Screen | Route or presentation | Source | UI | Backend | Validation | Localization | Accessibility | Test | Known issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -13,15 +15,15 @@ Updated 2026-12-16. Status describes the active application. IN PROGRESS means a
 | 07 | Registration | Integrated flow | lib/features/auth/auth_screens.dart | IN PROGRESS | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
 | 08 | Forgot password | Integrated flow | lib/features/auth/auth_screens.dart | IN PROGRESS | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
 | 09 | Reset password | Integrated flow | lib/features/auth/auth_screens.dart | IN PROGRESS | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
-| 10 | Explore map | Home tab | lib/features/map/map_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Map landing shares query, city, category and facilities with list. Clusters, GPS and bounded search pending. |
+| 10 | Explore map | Home tab | lib/features/map/map_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Map landing shares query, city, category and facilities with list. Marker clustering and foreground GPS are integrated; bounded cloud search remains pending. |
 | 11 | Search places | Existing route or widget | lib/features/map/map_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 12 | Search results | Existing route or widget | lib/features/discovery/discovery_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 13 | Advanced accessibility filters | Existing route or widget | lib/features/discovery/filters.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 14 | Venue categories | Integrated flow | lib/features/discovery/category_nearby_screens.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
 | 15 | Category-specific places | Integrated flow | lib/features/discovery/category_nearby_screens.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
 | 16 | City selection | Existing route or widget | lib/features/map/map_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
-| 17 | Nearby places | Standalone; not linked | lib/features/discovery/category_nearby_screens.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Nearby requires GPS integration; preview is a reusable widget, not a complete map preview. |
-| 18 | Map venue preview | Standalone; not linked | lib/features/discovery/category_nearby_screens.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Nearby requires GPS integration; preview is a reusable widget, not a complete map preview. |
+| 17 | Nearby places | Standalone; not linked | lib/features/discovery/category_nearby_screens.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Nearby is linked to a foreground GPS action; physical-device validation remains pending. |
+| 18 | Map venue preview | Standalone; not linked | lib/features/discovery/category_nearby_screens.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Nearby is linked to a foreground GPS action; physical-device validation remains pending. |
 | 19 | Saved places | Existing route or widget | lib/features/saved/saved_screen.dart | IMPLEMENTED | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 20 | Venue overview | Existing route or widget | lib/features/venues/venues_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 21 | Entrance accessibility | Integrated flow | lib/features/venues/venue_sections.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
@@ -39,31 +41,31 @@ Updated 2026-12-16. Status describes the active application. IN PROGRESS means a
 | 33 | Upload evidence photos | Integrated flow | lib/features/contribute/contribution_journey.dart | IN PROGRESS | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
 | 34 | Review and submit | Integrated flow | lib/features/contribute/contribution_journey.dart | IN PROGRESS | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
 | 35 | Submission confirmation | Integrated flow | lib/features/contribute/contribution_journey.dart | IN PROGRESS | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | Functional local flow or section; cloud, localization, accessibility and broader tests remain. |
-| 36 | Write a review | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
+| 36 | Write a review | Integrated flow | lib/features/community/community_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
 | 37 | Report incorrect information | Existing route or widget | lib/features/reports/reports_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 38 | Community home | Home tab | lib/features/community/community_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Displays approved observations from this device and opens report details. Shared community feed pending. |
-| 39 | Contributor leaderboard | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 40 | Achievements and badges | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 41 | Accessibility mapping guide | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
+| 39 | Contributor leaderboard | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Requires a reliable shared contribution dataset and privacy design. |
+| 40 | Achievements and badges | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Requires defined award rules and account-linked progress. |
+| 41 | Accessibility mapping guide | Integrated flow | lib/features/community/community_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
 | 42 | User profile | Home tab | lib/features/profile/profile_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Opens saved places, reports, settings, and backup. Cloud account profile pending. |
-| 43 | Edit profile | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 44 | Accessibility preferences | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 45 | My contributions | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 46 | My reviews | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 47 | Notifications | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
+| 43 | Edit profile | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 44 | Accessibility preferences | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 45 | My contributions | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 46 | My reviews | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 47 | Notifications | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
 | 48 | Application settings | Existing route or widget | lib/features/settings/settings.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
-| 49 | Privacy and account management | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 50 | Business dashboard | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 51 | Claim a venue | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 52 | Manage business listing | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 53 | Submit accessibility updates | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 54 | Admin dashboard | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 55 | Manage users | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 56 | Manage venues | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 57 | Verify accessibility assessments | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 58 | Manage reported content | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 59 | Approve business claims | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
-| 60 | Analytics and statistics | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Pending implementation. |
+| 49 | Privacy and account management | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 50 | Business dashboard | Integrated flow | lib/features/business/business_workflow.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 51 | Claim a venue | Integrated flow | lib/features/business/business_workflow.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 52 | Manage business listing | Integrated flow | lib/features/business/business_workflow.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 53 | Submit accessibility updates | Integrated flow | lib/features/business/business_workflow.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 54 | Admin dashboard | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 55 | Manage users | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 56 | Manage venues | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 57 | Verify accessibility assessments | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 58 | Manage reported content | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 59 | Approve business claims | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
+| 60 | Analytics and statistics | Integrated flow | lib/features/admin/admin_dashboard.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
 
 ## Non-UI feature checklist
 
@@ -72,6 +74,6 @@ Updated 2026-12-16. Status describes the active application. IN PROGRESS means a
 - [ ] Central Firestore sync and offline outbox
 - [ ] Firebase identity, roles, and secure moderation
 - [ ] Storage evidence with owner-bound rules
-- [ ] Marker clustering and GPS discovery
+- [x] Marker clustering and foreground GPS discovery (device validation pending)
 - [ ] Structured English and Urdu localization
 - [ ] Native device accessibility review

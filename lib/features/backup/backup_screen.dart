@@ -22,6 +22,12 @@ class _BackupState extends State<BackupScreen> {
           'venueContributions',
           defaultValue: [],
         ),
+        'communityReviews': readLocalReviews(),
+        'localDisplayName': Db.box.get('localDisplayName', defaultValue: ''),
+        'preferredFeatures': Db.box.get(
+          'preferredFeatures',
+          defaultValue: <String>[],
+        ),
       };
       final result = await FilePicker.platform.saveFile(
         dialogTitle: 'Save AccessPak backup',
@@ -82,6 +88,12 @@ class _BackupState extends State<BackupScreen> {
           'venueContributions',
           defaultValue: [],
         ),
+        'communityReviews': readLocalReviews(),
+        'localDisplayName': Db.box.get('localDisplayName', defaultValue: ''),
+        'preferredFeatures': Db.box.get(
+          'preferredFeatures',
+          defaultValue: <String>[],
+        ),
       });
       await Db.box.put('snapshot', {
         'places': backup['places'],
@@ -89,6 +101,9 @@ class _BackupState extends State<BackupScreen> {
       });
       await Db.box.put('saved', backup['saved']);
       await Db.box.put('venueContributions', backup['venueContributions']);
+      await Db.box.put('communityReviews', backup['communityReviews']);
+      await Db.box.put('localDisplayName', backup['localDisplayName']);
+      await Db.box.put('preferredFeatures', backup['preferredFeatures']);
       if (mounted) message(context, 'Backup restored.');
     } catch (error) {
       if (mounted) message(context, 'Restore failed. $error');
@@ -236,6 +251,35 @@ Map<String, dynamic> validateBackup(dynamic value) {
     }
   }
   data['venueContributions'] = submissions;
+  final reviews = data['communityReviews'] ?? const [];
+  if (reviews is! List) throw const FormatException('Invalid reviews.');
+  final reviewIds = <String>{};
+  for (final review in reviews) {
+    if (review is! Map ||
+        review['id'] is! String ||
+        !reviewIds.add(review['id'] as String) ||
+        !ids.contains(review['venueId']) ||
+        review['body'] is! String ||
+        (review['body'] as String).length < 20 ||
+        (review['body'] as String).length > 2000 ||
+        !['pending', 'approved', 'rejected'].contains(review['state'])) {
+      throw const FormatException('Invalid review record.');
+    }
+  }
+  data['communityReviews'] = reviews;
+  final name = data['localDisplayName'] ?? data['localProfileName'] ?? '';
+  if (name is! String || name.length > 100) {
+    throw const FormatException('Invalid profile name.');
+  }
+  data['localDisplayName'] = name;
+  final preferences = data['preferredFeatures'] ?? const <String>[];
+  if (preferences is! List ||
+      preferences.any(
+        (item) => item is! String || !reportFacilities.contains(item),
+      )) {
+    throw const FormatException('Invalid accessibility preferences.');
+  }
+  data['preferredFeatures'] = preferences;
   data['places'] = (data['places'] as List)
       .map((p) => normalizePlace(Map<String, dynamic>.from(p as Map)))
       .toList();

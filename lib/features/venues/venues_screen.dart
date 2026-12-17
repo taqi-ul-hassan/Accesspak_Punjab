@@ -140,6 +140,18 @@ class Details extends StatelessWidget {
                   icon: const Icon(Icons.photo_library_outlined),
                   label: const Text('Photos'),
                 ),
+                OutlinedButton.icon(
+                  onPressed: () => open(
+                    c,
+                    WriteReviewScreen(
+                      venueId: id,
+                      venueName: p['name'] as String,
+                      submitReview: saveCommunityReview,
+                    ),
+                  ),
+                  icon: const Icon(Icons.rate_review_outlined),
+                  label: const Text('Write review'),
+                ),
               ],
             ),
             const SizedBox(height: 18),

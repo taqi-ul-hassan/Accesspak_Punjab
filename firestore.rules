@@ -83,5 +83,94 @@ service cloud.firestore {
         ]);
       allow delete: if false;
     }
+
+    function pendingDecision() {
+      return administrator() &&
+        resource.data.state == 'pending' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'state', 'reviewerId', 'reviewedAt', 'reviewNotes'
+        ]) &&
+        request.resource.data.reviewerId == request.auth.uid &&
+        request.resource.data.reviewedAt == request.time &&
+        request.resource.data.reviewNotes is string &&
+        request.resource.data.reviewNotes.size() >= 10 &&
+        request.resource.data.reviewNotes.size() <= 1000;
+    }
+
+    match /businessClaims/{claimId} {
+      allow get, list: if administrator() ||
+        (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow create: if request.auth != null &&
+        request.resource.data.keys().hasAll([
+          'ownerId', 'venueId', 'relationshipEvidence', 'state', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'ownerId', 'venueId', 'relationshipEvidence', 'state', 'createdAt'
+        ]) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.venueId is string &&
+        request.resource.data.venueId.size() > 0 &&
+        claimId == request.auth.uid + '_' + request.resource.data.venueId &&
+        exists(/databases/$(database)/documents/places/$(request.resource.data.venueId)) &&
+        request.resource.data.relationshipEvidence is string &&
+        request.resource.data.relationshipEvidence.size() >= 20 &&
+        request.resource.data.relationshipEvidence.size() <= 2000 &&
+        request.resource.data.state == 'pending' &&
+        request.resource.data.createdAt == request.time;
+      allow update: if pendingDecision() &&
+        request.resource.data.state in ['approved', 'rejected'];
+      allow delete: if false;
+    }
+
+    match /businessUpdates/{updateId} {
+      allow get, list: if administrator() ||
+        (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow create: if request.auth != null &&
+        request.resource.data.keys().hasAll([
+          'ownerId', 'venueId', 'feature', 'observation', 'notes', 'state', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'ownerId', 'venueId', 'feature', 'observation', 'notes', 'state', 'createdAt'
+        ]) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.venueId is string &&
+        request.resource.data.venueId.size() > 0 &&
+        get(/databases/$(database)/documents/businessClaims/$(request.auth.uid + '_' + request.resource.data.venueId)).data.state == 'approved' &&
+        request.resource.data.feature is string &&
+        request.resource.data.feature.size() > 0 &&
+        request.resource.data.observation in ['available', 'unavailable'] &&
+        request.resource.data.notes is string &&
+        request.resource.data.notes.size() >= 10 &&
+        request.resource.data.notes.size() <= 2000 &&
+        request.resource.data.state == 'pending' &&
+        request.resource.data.createdAt == request.time;
+      allow update: if pendingDecision() &&
+        request.resource.data.state in ['approved', 'rejected'];
+      allow delete: if false;
+    }
+
+    match /contentReports/{reportId} {
+      allow get, list: if administrator() ||
+        (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow create: if request.auth != null &&
+        request.resource.data.keys().hasAll([
+          'ownerId', 'title', 'reason', 'state', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'ownerId', 'title', 'reason', 'targetId', 'state', 'createdAt'
+        ]) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.title is string &&
+        request.resource.data.title.size() > 0 &&
+        request.resource.data.title.size() <= 150 &&
+        request.resource.data.reason is string &&
+        request.resource.data.reason.size() >= 10 &&
+        request.resource.data.reason.size() <= 2000 &&
+        request.resource.data.state == 'pending' &&
+        request.resource.data.createdAt == request.time;
+      allow update: if pendingDecision() &&
+        request.resource.data.state == 'resolved';
+      allow delete: if false;
+    }
   }
 }

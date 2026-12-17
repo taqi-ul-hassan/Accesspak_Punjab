@@ -40,8 +40,32 @@ class CommunityScreen extends StatelessWidget {
               ),
         ListTile(
           leading: const Icon(Icons.menu_book_outlined),
-          title: const Text('Accessibility guide'),
-          onTap: () => open(context, const HelpScreen()),
+          title: const Text('Community reviews'),
+          onTap: () => open(
+            context,
+            CommunityReviewsScreen(readReviews: readLocalReviews),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.leaderboard_outlined),
+          title: const Text('Contributor activity'),
+          onTap: () => open(
+            context,
+            ContributorActivityScreen(readReports: () => Db.reports),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.insights_outlined),
+          title: const Text('Mapping progress'),
+          onTap: () => open(
+            context,
+            MappingProgressScreen(readReports: () => Db.reports),
+          ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.menu_book_outlined),
+          title: const Text('Accessibility mapping guide'),
+          onTap: () => open(context, const AccessibilityMappingGuideScreen()),
         ),
       ],
     );

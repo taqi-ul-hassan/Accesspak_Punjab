@@ -1,6 +1,14 @@
 # Implementation progress
 
-Last updated: 2026-12-15
+Last updated: 2026-12-18
+
+## 2026-12-18 integration checkpoint
+
+Integrated community reviews and local profile preferences, foreground location and map marker clustering, and restricted business and administration workflows. Added optional local backup fields for reviews and preferences. Cloud claim and decision paths are protected by Firestore rules and were tested with the Firebase Emulator Suite; no production rules or data were deployed. The main application now uses GoRouter for top-level entry and restricted routes, while the five primary tabs retain their existing navigation.
+
+Fifty-eight of the 60 inventory entries now have at least a screen or a flow; the contributor leaderboard and achievements are still unimplemented. None meets the full product acceptance criteria. Several community and profile features are local-only, cloud sharing and synchronization are absent, and localization and device accessibility reviews are incomplete. The business and admin screens require Firebase cloud mode and suitable accounts; admin and reviewer roles require trusted custom claims. The default app remains local-first. See `IMPLEMENTATION_STATUS.md` for per-screen limitations.
+
+Verification: `dart format` changed zero files on the final pass; `flutter analyze --no-pub` passed with no issues; all 31 Flutter tests passed; `flutter build web --no-pub --no-wasm-dry-run` produced `build/web`. Nine Firestore and Storage rules tests passed against the isolated `demo-accesspak-tests` emulator project. Browser visual, Android device, screen-reader, and Urdu RTL reviews remain open. No production deployment was attempted.
 
 ## Transformation milestone — 2026-12-15
 

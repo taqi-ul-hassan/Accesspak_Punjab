@@ -1,13 +1,18 @@
 part of '../../main.dart';
 
 class GeoMap extends ConsumerStatefulWidget {
-  const GeoMap({super.key});
+  const GeoMap({
+    super.key,
+    this.locationService = const DeviceLocationService(),
+  });
+  final LocationService locationService;
   @override
   ConsumerState<GeoMap> createState() => _GeoMapState();
 }
 
 class _GeoMapState extends ConsumerState<GeoMap> {
   late final TextEditingController search;
+  final MapController mapController = MapController();
   @override
   void initState() {
     super.initState();
@@ -17,7 +22,23 @@ class _GeoMapState extends ConsumerState<GeoMap> {
   @override
   void dispose() {
     search.dispose();
+    mapController.dispose();
     super.dispose();
+  }
+
+  Future<void> requestLocation() async {
+    try {
+      final position = await widget.locationService.currentPosition();
+      if (!mounted) return;
+      ref.read(discoveryProvider.notifier).setCurrentLocation(position);
+      mapController.move(LatLng(position.latitude, position.longitude), 13);
+    } on LocationUnavailable catch (error) {
+      if (mounted) message(context, error.message);
+    } catch (_) {
+      if (mounted) {
+        message(context, 'Location is unavailable. Choose a city manually.');
+      }
+    }
   }
 
   @override
@@ -183,6 +204,36 @@ class _GeoMapState extends ConsumerState<GeoMap> {
           ),
         ],
       ),
+      Wrap(
+        spacing: 8,
+        children: [
+          TextButton.icon(
+            onPressed: requestLocation,
+            icon: const Icon(Icons.my_location, size: 18),
+            label: const Text('My location'),
+          ),
+          TextButton.icon(
+            onPressed: () async {
+              if (ref.read(discoveryProvider).currentLocation == null) {
+                await requestLocation();
+              }
+              if (!context.mounted) return;
+              final location = ref.read(discoveryProvider).currentLocation;
+              open(
+                context,
+                NearbyPlacesScreen(
+                  places: Db.places,
+                  openVenue: (context, id) => open(context, Details(id)),
+                  latitude: location?.latitude,
+                  longitude: location?.longitude,
+                ),
+              );
+            },
+            icon: const Icon(Icons.near_me_outlined, size: 18),
+            label: const Text('Nearby'),
+          ),
+        ],
+      ),
     ],
   );
 
@@ -191,6 +242,7 @@ class _GeoMapState extends ConsumerState<GeoMap> {
     List<Map<String, dynamic>> results,
     String? selectedId,
   ) => FlutterMap(
+    mapController: mapController,
     options: const MapOptions(
       initialCenter: LatLng(31.1, 72.0),
       initialZoom: 6,
@@ -200,33 +252,59 @@ class _GeoMapState extends ConsumerState<GeoMap> {
         urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
         userAgentPackageName: 'pk.accesspak.punjab',
       ),
-      MarkerLayer(
-        markers: results.map((place) {
-          final id = place['id'] as String;
-          return Marker(
-            point: LatLng(
-              (place['lat'] as num).toDouble(),
-              (place['lng'] as num).toDouble(),
+      MarkerClusterLayerWidget(
+        options: MarkerClusterLayerOptions(
+          maxClusterRadius: 48,
+          size: const Size(44, 44),
+          maxZoom: 15,
+          builder: (context, markers) => CircleAvatar(
+            backgroundColor: green,
+            child: Text(
+              '${markers.length}',
+              style: const TextStyle(color: Colors.white),
             ),
-            width: 48,
-            height: 48,
-            child: IconButton.filled(
-              tooltip: 'Select ${place['name']}',
-              onPressed: () =>
-                  ref.read(discoveryProvider.notifier).selectVenue(id),
-              icon: Icon(
-                Icons.place,
-                color: selectedId == id ? Colors.white : green,
+          ),
+          markers: results.map((place) {
+            final id = place['id'] as String;
+            return Marker(
+              point: LatLng(
+                (place['lat'] as num).toDouble(),
+                (place['lng'] as num).toDouble(),
               ),
-              style: IconButton.styleFrom(
-                backgroundColor: selectedId == id
-                    ? green
-                    : Theme.of(context).colorScheme.surface,
+              width: 48,
+              height: 48,
+              child: IconButton.filled(
+                tooltip: 'Select ${place['name']}',
+                onPressed: () =>
+                    ref.read(discoveryProvider.notifier).selectVenue(id),
+                icon: Icon(
+                  Icons.place,
+                  color: selectedId == id ? Colors.white : green,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: selectedId == id
+                      ? green
+                      : Theme.of(context).colorScheme.surface,
+                ),
               ),
-            ),
-          );
-        }).toList(),
+            );
+          }).toList(),
+        ),
       ),
+      if (ref.watch(discoveryProvider).currentLocation case final fix?)
+        MarkerLayer(
+          markers: [
+            Marker(
+              point: LatLng(fix.latitude, fix.longitude),
+              width: 30,
+              height: 30,
+              child: const Tooltip(
+                message: 'Your current location',
+                child: Icon(Icons.my_location, color: Colors.blue, size: 26),
+              ),
+            ),
+          ],
+        ),
       RichAttributionWidget(
         attributions: [
           TextSourceAttribution(

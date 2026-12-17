@@ -132,7 +132,7 @@ void main() {
     expect(find.text('Local mapping activity'), findsOneWidget);
     await tester.tap(find.text('Profile'));
     await tester.pump();
-    expect(find.text('Settings and language'), findsOneWidget);
+    expect(find.text('Your AccessPak'), findsOneWidget);
   });
   testWidgets('first launch offers onboarding and enters guest directory', (
     tester,
