@@ -1,0 +1,241 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:flutter_map/flutter_map.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'localization.dart';
+
+import 'features/directory/domain/observation.dart';
+import 'app/navigation.dart';
+import 'app/theme.dart';
+import 'features/directory/data/local_directory.dart';
+import 'features/directory/domain/checklists.dart';
+import 'features/discovery/discovery_state.dart';
+import 'features/cloud/firebase_runtime.dart';
+import 'features/auth/auth_repository.dart';
+import 'features/auth/auth_screens.dart';
+import 'features/onboarding/onboarding_flow.dart';
+import 'features/directory/data/venue_repository.dart';
+import 'features/directory/domain/venue.dart';
+import 'features/venues/venue_sections.dart';
+import 'features/discovery/category_nearby_screens.dart';
+import 'features/contribute/contribution_journey.dart';
+export 'app/navigation.dart';
+export 'app/theme.dart';
+export 'features/directory/data/local_directory.dart';
+export 'features/directory/domain/checklists.dart';
+part 'shared/venue_widgets.dart';
+part 'app/shell.dart';
+part 'shared/page_frame.dart';
+part 'features/saved/saved_screen.dart';
+part 'features/reports/review_screen.dart';
+part 'features/venues/gallery.dart';
+part 'features/discovery/filters.dart';
+part 'features/venues/add_place.dart';
+part 'features/settings/settings.dart';
+part 'features/backup/backup_screen.dart';
+part 'features/settings/help.dart';
+part 'features/reports/reports_screen.dart';
+part 'features/map/map_screen.dart';
+part 'features/venues/venues_screen.dart';
+part 'features/discovery/discovery_screen.dart';
+part 'features/contribute/contribute_screen.dart';
+part 'features/community/community_screen.dart';
+part 'features/profile/profile_screen.dart';
+
+final venueRepositoryProvider = Provider<VenueRepository>(
+  (ref) => LocalVenueRepository(() => Db.places),
+);
+
+Future<String> saveVenueContribution(VenueContributionDraft draft) async {
+  final id = 'place-${DateTime.now().microsecondsSinceEpoch}';
+  final existing = (Db.box.get('venueContributions', defaultValue: []) as List)
+      .map((item) => Map<String, dynamic>.from(item as Map))
+      .toList();
+  existing.add({
+    'id': id,
+    'name': draft.name,
+    'category': draft.category,
+    'address': draft.address,
+    'city': draft.city,
+    'lat': draft.location.latitude,
+    'lng': draft.location.longitude,
+    'locationSource': draft.locationSource,
+    'observations': draft.observations,
+    'photoData': draft.photoBytes == null
+        ? null
+        : base64Encode(draft.photoBytes!),
+    'state': 'pending',
+    'createdAt': DateTime.now().toUtc().toIso8601String(),
+  });
+  await Db.box.put('venueContributions', existing);
+  return id;
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const ProviderScope(child: AccessPakBootstrap()));
+}
+
+class AccessPakBootstrap extends StatefulWidget {
+  const AccessPakBootstrap({super.key});
+
+  @override
+  State<AccessPakBootstrap> createState() => _AccessPakBootstrapState();
+}
+
+class _AccessPakBootstrapState extends State<AccessPakBootstrap> {
+  String _startupStatus = 'Starting local storage';
+  late final Future<void> _ready;
+
+  @override
+  void initState() {
+    super.initState();
+    _ready = _initialize();
+  }
+
+  Future<void> _initialize() async {
+    await Hive.initFlutter();
+    if (mounted) setState(() => _startupStatus = 'Loading saved places');
+    await Db.start();
+    await FirebaseRuntime.initialize();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<void>(
+    future: _ready,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return MaterialApp(
+          title: 'AccessPak Punjab',
+          home: Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.error_outline, size: 36, color: green),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'AccessPak could not start',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'The local place directory could not be opened. Restart the app to try again.',
+                      ),
+                      const SizedBox(height: 12),
+                      SelectableText('${snapshot.error}'),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+      if (snapshot.connectionState != ConnectionState.done) {
+        return MaterialApp(
+          title: 'AccessPak Punjab',
+          home: Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(color: green),
+                  SizedBox(height: 18),
+                  Text(_startupStatus),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+      return const AccessPak();
+    },
+  );
+}
+
+class AccessPak extends StatefulWidget {
+  const AccessPak({super.key});
+  @override
+  State<AccessPak> createState() => _AccessPak();
+}
+
+class _AccessPak extends State<AccessPak> {
+  bool urdu = Db.box.get('urdu', defaultValue: false) as bool;
+  bool entered = Db.box.get('onboardingDone', defaultValue: false) as bool;
+
+  late final AuthRepository auth = FirebaseRuntime.mode == CloudMode.localOnly
+      ? UnconfiguredAuthRepository()
+      : FirebaseAccountRepository(FirebaseAuth.instance);
+
+  void enterDirectory() {
+    Db.box.put('onboardingDone', true);
+    setState(() => entered = true);
+  }
+
+  void selectLanguage(String language) {
+    final nextUrdu = language == 'Urdu';
+    Db.box.put('urdu', nextUrdu);
+    setState(() => urdu = nextUrdu);
+  }
+
+  @override
+  Widget build(BuildContext c) => Local(
+    urdu: urdu,
+    toggle: () {
+      Db.box.put('urdu', !urdu);
+      setState(() => urdu = !urdu);
+    },
+    child: ValueListenableBuilder<Box>(
+      valueListenable: Db.box.listenable(),
+      builder: (context, box, _) => MaterialApp(
+        title: 'AccessPak Punjab',
+        debugShowCheckedModeBanner: false,
+        theme: accessPakTheme(box.get('dark', defaultValue: false) == true),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(
+              (box.get('textScale', defaultValue: 1.0) as num).toDouble(),
+            ),
+          ),
+          child: Directionality(
+            textDirection: urdu ? TextDirection.rtl : TextDirection.ltr,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 780),
+                child: child!,
+              ),
+            ),
+          ),
+        ),
+        home: entered
+            ? const HomeShell()
+            : OnboardingFlow(
+                auth: auth,
+                onGuest: enterDirectory,
+                onAuthenticated: enterDirectory,
+                onLanguageChanged: selectLanguage,
+              ),
+      ),
+    ),
+  );
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "434399630631",
+    "project_id": "accesspak",
+    "storage_bucket": "accesspak.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434399630631:android:5e7a03f8103dc52290c502",
+        "android_client_info": {
+          "package_name": "com.example.accesspak_punjab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFzwYNyotU-sJ67aL-7tqmWMW_-zx2aCo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

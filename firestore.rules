@@ -1,0 +1,87 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function administrator() {
+      return request.auth != null &&
+        request.auth.token.get('admin', false) == true;
+    }
+
+    function reviewer() {
+      return request.auth != null &&
+        (administrator() || request.auth.token.get('reviewer', false) == true);
+    }
+
+    function signedInOwner(ownerId) {
+      return request.auth != null && request.auth.uid == ownerId;
+    }
+
+    match /places/{placeId} {
+      allow read: if true;
+      allow write: if administrator();
+    }
+
+    match /reports/{reportId} {
+      allow get, list: if reviewer() ||
+        (request.auth != null && resource.data.ownerId == request.auth.uid);
+      allow create: if request.auth != null &&
+        request.resource.data.keys().hasAll([
+          'ownerId', 'placeId', 'facility', 'status', 'notes',
+          'source', 'observedAt', 'state'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'ownerId', 'placeId', 'facility', 'status', 'notes',
+          'source', 'observedAt', 'state', 'photoPaths', 'createdAt'
+        ]) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.placeId is string &&
+        request.resource.data.placeId.size() > 0 &&
+        exists(/databases/$(database)/documents/places/$(request.resource.data.placeId)) &&
+        request.resource.data.facility is string &&
+        request.resource.data.facility.size() > 0 &&
+        request.resource.data.status in [
+          'Confirmed available', 'Confirmed unavailable', 'Needs verification'
+        ] &&
+        request.resource.data.notes is string &&
+        request.resource.data.notes.size() >= 10 &&
+        request.resource.data.notes.size() <= 2000 &&
+        request.resource.data.source is string &&
+        request.resource.data.source.size() > 0 &&
+        request.resource.data.source.size() <= 300 &&
+        request.resource.data.observedAt is timestamp &&
+        request.resource.data.observedAt <= request.time &&
+        request.resource.data.state == 'pending' &&
+        (!request.resource.data.keys().hasAny(['photoPaths']) ||
+          (request.resource.data.photoPaths is list &&
+            request.resource.data.photoPaths.size() <= 5));
+      allow update: if reviewer() &&
+        resource.data.state == 'pending' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'state', 'reviewedAt', 'reviewerId', 'reviewNotes'
+        ]) &&
+        request.resource.data.state in ['approved', 'rejected'] &&
+        request.resource.data.reviewerId == request.auth.uid &&
+        request.resource.data.reviewedAt == request.time &&
+        request.resource.data.reviewNotes is string &&
+        request.resource.data.reviewNotes.size() <= 2000;
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if signedInOwner(userId) || administrator();
+      allow list: if administrator();
+      allow create: if signedInOwner(userId) &&
+        request.resource.data.keys().hasOnly([
+          'displayName', 'city', 'preferences', 'createdAt'
+        ]) &&
+        request.resource.data.displayName is string &&
+        request.resource.data.displayName.size() <= 100;
+      allow update: if signedInOwner(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'city', 'preferences'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function reviewer() {
+      return request.auth != null &&
+        (request.auth.token.get('admin', false) == true ||
+          request.auth.token.get('reviewer', false) == true);
+    }
+
+    match /reportEvidence/{userId}/{reportId}/{fileName} {
+      allow read: if request.auth != null &&
+        (request.auth.uid == userId || reviewer());
+      allow create: if request.auth != null &&
+        request.auth.uid == userId &&
+        firestore.exists(/databases/(default)/documents/reports/$(reportId)) &&
+        firestore.get(/databases/(default)/documents/reports/$(reportId)).data.ownerId == userId &&
+        firestore.get(/databases/(default)/documents/reports/$(reportId)).data.state == 'pending' &&
+        request.resource.size <= 5 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow update, delete: if false;
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

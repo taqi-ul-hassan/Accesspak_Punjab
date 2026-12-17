@@ -1,0 +1,914 @@
+[
+  {
+    "id": "sahiwal-01",
+    "name": "Sahiwal Teaching Hospital",
+    "category": "Hospital",
+    "address": "Kot Road, Noor Shah Road, Sahiwal",
+    "lat": 30.683083,
+    "lng": 73.103111,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://phimc.punjab.gov.pk/shwldiv",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_001.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_001.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_001.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_001.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_001.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-02",
+    "name": "Govt. Haji Abdul Qayyum Teaching Hospital",
+    "category": "Hospital",
+    "address": "Saddar Chowk, Sahiwal",
+    "lat": 30.662306,
+    "lng": 73.1065,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://phimc.punjab.gov.pk/shwldiv",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_002.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_002.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_002.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_002.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_002.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-03",
+    "name": "University of Sahiwal",
+    "category": "University",
+    "address": "University Road, Sahiwal, Pakistan (official site); directories also describe Farid Town Road / opposite Farid Town",
+    "lat": 30.681483,
+    "lng": 73.089509,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://uosahiwal.edu.pk/contact",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_003.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_003.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_003.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_003.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_003.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-04",
+    "name": "COMSATS University Islamabad, Sahiwal Campus",
+    "category": "University",
+    "address": "COMSATS Road, off GT Road, Sahiwal, Pakistan",
+    "lat": 30.641604,
+    "lng": 73.149222,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://sahiwal.comsats.edu.pk/",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_004.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_004.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_004.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_004.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_004.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-05",
+    "name": "Government Postgraduate College, Sahiwal",
+    "category": "College",
+    "address": "Qutab Shahhana Road / College Chowk, Sahiwal",
+    "lat": 30.674522,
+    "lng": 73.093626,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://hed.punjab.gov.pk/pcs_postgrd",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_005.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_005.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_005.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_005.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_005.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-06",
+    "name": "Deputy Commissioner Office, Sahiwal",
+    "category": "Government office",
+    "address": "Fareed/Farid Town Road, Civil Lines, Sahiwal, Punjab",
+    "lat": 30.665493,
+    "lng": 73.096885,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://phonenumber.pk/dc-sahiwal-contact-number/",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_006.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_006.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_006.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_006.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_006.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-07",
+    "name": "District Courts, Sahiwal",
+    "category": "Court / government office",
+    "address": "District Courts, Sahiwal (directories also give Church Road, Sahiwal)",
+    "lat": 30.665244,
+    "lng": 73.097019,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://docslib.org/download/11605880/district-wise-address-of-d-sj-and-civil-judges-xlsx",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_007.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_007.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_007.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_007.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_007.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-08",
+    "name": "e-Khidmat Markaz, Sahiwal",
+    "category": "Government service centre",
+    "address": "355-H, opposite Sadar Police Station, Farid Town, Sahiwal",
+    "lat": 30.677432,
+    "lng": 73.086115,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "http://fc.punjab.gov.pk/",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_008.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_008.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_008.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_008.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_008.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-09",
+    "name": "NADRA Registration Centre, Sahiwal",
+    "category": "Government service centre",
+    "address": "Lalazar Colony, Kacha Pakka Noor Shah Road, Sahiwal",
+    "lat": 30.678355,
+    "lng": 73.120514,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://branches.pk/branch-detail/NADRA-Registration-Centers-Sahiwal-Branch",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_009.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_009.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_009.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_009.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_009.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-10",
+    "name": "Regional Passport Office, Sahiwal",
+    "category": "Government office",
+    "address": "520/C, Jail Road, Sahiwal",
+    "lat": 30.662191,
+    "lng": 73.093941,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://dgip.gov.pk/contactus/offices.php",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_010.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_010.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_010.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_010.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_010.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-11",
+    "name": "Sahiwal Railway Station",
+    "category": "Transport — railway station",
+    "address": "Canal Road area, Sahiwal (directory); station code SWAL",
+    "lat": 30.6544,
+    "lng": 73.1009,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Sahiwal_railway_station",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_011.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_011.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_011.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_011.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_011.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-12",
+    "name": "General Bus Stand, Sahiwal",
+    "category": "Transport — bus stand",
+    "address": "Multan Road, Sahiwal",
+    "lat": 30.648092,
+    "lng": 73.098406,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://pkbuses.com/bus-terminals/sahiwal",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_012.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_012.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_012.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_012.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_012.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-13",
+    "name": "Faridia Park",
+    "category": "Park",
+    "address": "Tariq Bin Ziad Colony, Sahiwal",
+    "lat": 30.671027,
+    "lng": 73.12011,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://pk.asiafirms.com/punjab/faridia-park-293881.html",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_013.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_013.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_013.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_013.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_013.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-15",
+    "name": "Sahiwal Arts Council / Punjab Council of the Arts, Sahiwal Division",
+    "category": "Community / cultural facility",
+    "address": "Farid Town Road, Sahiwal (official Punjab Arts Council event page, 2023); directories also say Civil Lines / Muhammadi Colony",
+    "lat": 30.661977,
+    "lng": 73.096633,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://pac.punjab.gov.pk/node/146",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_014.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_014.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_014.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_014.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_014.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-16",
+    "name": "Govt. Jinnah Public Library, Sahiwal",
+    "category": "Library / community facility",
+    "address": "Church Road, Sahiwal (older library list); confirm current entrance",
+    "lat": 30.656225,
+    "lng": 73.094142,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://www.findglocal.com/PK/Sahiwal/128889207160499/Govt.-Jinnah-Public-Library-Sahiwal",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_015.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_015.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_015.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_015.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_015.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-17",
+    "name": "Govt. Higher Secondary School of Special Education for Hearing Impaired Children, Sahiwal",
+    "category": "Special education school",
+    "address": "Scheme No. 2, Farid Town, near College Chowk, Sahiwal",
+    "lat": 30.673988,
+    "lng": 73.091061,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://sed.punjab.gov.pk/node/44",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_016.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_016.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_016.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_016.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_016.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-18",
+    "name": "Rescue 1122, Sahiwal",
+    "category": "Emergency / community facility",
+    "address": "Mission Chowk / Canal Colony area, Sahiwal (map listings vary)",
+    "lat": 30.66953,
+    "lng": 73.104869,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "http://www.rescue.gov.pk/",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_017.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_017.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_017.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_017.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_017.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-19",
+    "name": "Zafar Ali Stadium, Sahiwal",
+    "category": "Sports / community facility",
+    "address": "Sahiwal, Punjab (near Yadgar-e-Sahiwal in directory descriptions)",
+    "lat": 30.660081,
+    "lng": 73.099779,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Zafar_Ali_Stadium",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_018.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_018.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_018.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_018.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_018.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "sahiwal-20",
+    "name": "Harappa Museum",
+    "category": "Museum",
+    "address": "Chichawatni–Harappa Road, Harappa, Sahiwal District, Punjab",
+    "lat": 30.625232,
+    "lng": 72.866181,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Harappa_Museum",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_019.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_019.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_019.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_019.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_019.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  }
+]

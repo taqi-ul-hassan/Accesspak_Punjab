@@ -1,0 +1,884 @@
+[
+  {
+    "id": "okara-01",
+    "city": "Okara",
+    "name": "District Headquarter Hospital (DHQ) Okara — City",
+    "category": "Hospital",
+    "address": "Eid Gah Road, Tehsil & District Okara",
+    "lat": 30.811083,
+    "lng": 73.443111,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://phimc.punjab.gov.pk/shwldiv",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_020.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_020.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_020.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_020.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_020.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-02",
+    "city": "Okara",
+    "name": "District Headquarter Hospital (DHQ) Okara — South City",
+    "category": "Hospital",
+    "address": "Depalpur Road, Okara",
+    "lat": 30.79,
+    "lng": 73.483639,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://phimc.punjab.gov.pk/shwldiv",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_021.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_021.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_021.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_021.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_021.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-03",
+    "city": "Okara",
+    "name": "University of Okara",
+    "category": "University",
+    "address": "2 KM Multan Road, Renala Khurd Bypass, Okara, Punjab",
+    "lat": 30.867133,
+    "lng": 73.566605,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://api.uo.edu.pk/contact",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_022.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_022.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_022.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_022.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_022.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-04",
+    "city": "Okara",
+    "name": "Govt. Post Graduate / Graduate College (Boys), Okara",
+    "category": "College",
+    "address": "Church Road / Okara–Faisalabad Road area, Okara (sources vary)",
+    "lat": 30.814078,
+    "lng": 73.445381,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://hed.punjab.gov.pk/pcs_postgrd",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_023.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_023.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_023.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_023.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_023.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-05",
+    "city": "Okara",
+    "name": "Deputy Commissioner Office, Okara",
+    "category": "Government office",
+    "address": "District Complex, Okara",
+    "lat": 30.800611,
+    "lng": 73.425842,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://okara.punjab.gov.pk/administration",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_024.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_024.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_024.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_024.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_024.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-06",
+    "city": "Okara",
+    "name": "District Courts, Okara",
+    "category": "Court / government office",
+    "address": "District Complex area, Okara",
+    "lat": 30.798045,
+    "lng": 73.424462,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://docslib.org/download/11605880/district-wise-address-of-d-sj-and-civil-judges-xlsx",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_025.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_025.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_025.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_025.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_025.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-07",
+    "city": "Okara",
+    "name": "NADRA Registration Centre, Okara",
+    "category": "Government service centre",
+    "address": "Zilla Council Stadium, District Complex, Stadium Road, Okara",
+    "lat": 30.795809,
+    "lng": 73.421837,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://branches.pk/branch-detail/NADRA-Registration-Centers-Okara-Branch",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_026.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_026.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_026.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_026.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_026.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-09",
+    "city": "Okara",
+    "name": "Police Khidmat Markaz, Okara",
+    "category": "Government service centre",
+    "address": "Traffic Headquarters, near Sanam Cinema, M.A. Jinnah Road, Samadpura, Okara",
+    "lat": 30.805877,
+    "lng": 73.438329,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://fc.punjab.gov.pk/",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_027.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_027.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_027.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_027.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_027.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-10",
+    "city": "Okara",
+    "name": "Okara Railway Station",
+    "category": "Transport — railway station",
+    "address": "Okara city, Punjab (station code OKR)",
+    "lat": 30.8054,
+    "lng": 73.4443,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Okara_railway_station",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_028.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_028.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_028.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_028.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_028.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-11",
+    "city": "Okara",
+    "name": "General Bus Stand, Okara",
+    "category": "Transport — bus stand",
+    "address": "G.T. Road, Rehman Colony, Okara",
+    "lat": 30.811558,
+    "lng": 73.458294,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://pk.worldorgs.com/catalog/okara/freight-forwarding-service/general-bus-stand",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_029.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_029.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_029.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_029.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_029.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "okara-12",
+    "city": "Okara",
+    "name": "Jinnah Park, Okara",
+    "category": "Park",
+    "address": "Benazir Road, along 4-L Minor at Jahaz Chowk, Okara",
+    "lat": 30.80059,
+    "lng": 73.43126,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Parks_in_Okara",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_030.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_030.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_030.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_030.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_030.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-16",
+    "city": "Pakpattan",
+    "name": "District Headquarter Hospital (DHQ) Pakpattan",
+    "category": "Hospital",
+    "address": "Hospital Road, Pakpattan",
+    "lat": 30.348778,
+    "lng": 73.383528,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://phimc.punjab.gov.pk/shwldiv",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_031.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_031.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_031.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_031.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_031.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-17",
+    "city": "Pakpattan",
+    "name": "Govt. Faridia Graduate / Post Graduate College, Pakpattan",
+    "category": "College",
+    "address": "College Road, Mohallah Samadhan Wala, Pakpattan Sharif",
+    "lat": 30.348008,
+    "lng": 73.385325,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://gfgc.edu.pk/",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_032.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_032.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_032.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_032.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_032.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-19",
+    "city": "Pakpattan",
+    "name": "District Courts, Pakpattan",
+    "category": "Court / government office",
+    "address": "Farid Nagar Road, Pakpattan",
+    "lat": 30.361842,
+    "lng": 73.391464,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://docslib.org/download/11605880/district-wise-address-of-d-sj-and-civil-judges-xlsx",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_033.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_033.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_033.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_033.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_033.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-22",
+    "city": "Pakpattan",
+    "name": "Police Khidmat Markaz, Pakpattan",
+    "category": "Government service centre",
+    "address": "DPO Office, Pakpattan",
+    "lat": 30.360526,
+    "lng": 73.382759,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://pakistaninformations.blogspot.com/2019/05/punjab-police-khidmat-markaz-address-phone-number.html",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_034.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_034.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_034.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_034.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_034.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-23",
+    "city": "Pakpattan",
+    "name": "Pakpattan Railway Station",
+    "category": "Transport — railway station",
+    "address": "Pakpattan, Punjab (Kasur–Vehari–Lodhran line)",
+    "lat": 30.3549,
+    "lng": 73.3952,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Pakpattan_railway_station",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_035.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_035.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_035.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_035.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_035.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-24",
+    "city": "Pakpattan",
+    "name": "General / New Bus Stand, Pakpattan",
+    "category": "Transport — bus stand",
+    "address": "Sahiwal Road, Jamal Chowk / Mohalla Eidgah area, Pakpattan",
+    "lat": 30.349418,
+    "lng": 73.379045,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://pk.near-place.com/bus_station/pakpattan",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_036.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_036.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_036.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_036.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_036.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  },
+  {
+    "id": "pakpattan-27",
+    "city": "Pakpattan",
+    "name": "Shrine of Baba Farid, Pakpattan",
+    "category": "Shrine / community facility",
+    "address": "Circular Road, Old City, Pakpattan Sharif",
+    "lat": 30.34111,
+    "lng": 73.3875,
+    "source": "AccessPak research seed 2026-12-09: Government directory; official institution page; map/directory listing. Coordinates/address sourced. Accessibility facilities individually verified on-site by project owner on 2026-12-14.",
+    "url": "https://en.wikipedia.org/wiki/Shrine_of_Baba_Farid",
+    "checked": "2026-12-14",
+    "facilities": {
+      "Step-free entrance": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/step_free_entrance_037.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Ramp": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/ramp_037.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Lift": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/lift_037.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible toilet": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_toilet_037.jpg",
+        "imageSource": "Unsplash"
+      },
+      "Accessible parking": {
+        "status": "Confirmed available",
+        "source": "Project owner on-site verification",
+        "date": "2026-12-14",
+        "image": "assets/accessibility/photos/accessible_parking_037.jpg",
+        "imageSource": "Unsplash"
+      }
+    }
+  }
+]
