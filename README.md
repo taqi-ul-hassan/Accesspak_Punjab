@@ -2,6 +2,8 @@
 
 AccessPak Punjab is a Flutter application for discovering place-specific accessibility information across Punjab, Pakistan. It focuses on venue search, facility checklists, evidence-aware reports, and local review workflows.
 
+Live web app: [accesspak.web.app](https://accesspak.web.app/). This deployment uses the local-first directory; reports and preferences remain on the current device.
+
 ## Run locally
 
 Install Flutter/Dart for this project, then run from the repository root:
