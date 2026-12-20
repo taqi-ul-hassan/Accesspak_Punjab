@@ -18,7 +18,7 @@ class HelpScreen extends StatelessWidget {
         'Lift': 'Identify the building and floors served. Check whether the lift is operating and reachable.',
         'Accessible toilet': 'Describe the location, doorway, transfer space, and grab rails. Ask staff about access arrangements.',
         'Accessible parking': 'Record designated bays and the route from parking to the entrance.',
-        'Status labels': 'Available and Unavailable reflect reviewed observations. Unverified means more evidence is needed. Not applicable means the check does not fit that location. Facilities can change, so check the source and date.',
+        'Status labels': 'Reported available and Reported unavailable describe records in this directory. They are not certified venue assessments. Unverified means more evidence is needed. Not applicable means the check does not fit that location. Facilities can change, so check the source and date.',
         'Submitting a useful report': 'Choose the correct place and facility, describe what you observed, and give your source. Photograph the facility clearly while respecting other people’s privacy.',
         'Review process': 'Use Settings, then Review centre to inspect local submissions. Approval updates the place detail. Rejection retains the report and reason in report history.',
       }.entries.map(

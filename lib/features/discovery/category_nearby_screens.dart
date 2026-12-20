@@ -209,7 +209,7 @@ class VenuePreviewCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('${place['category'] ?? 'Place'} · ${place['city'] ?? ''}'),
-            Text('$available available · $unknown unverified'),
+            Text('$available reported available · $unknown unknown'),
             if (distanceKm != null)
               Text('${distanceKm!.toStringAsFixed(1)} km away'),
           ],

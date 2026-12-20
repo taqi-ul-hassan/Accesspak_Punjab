@@ -3,10 +3,9 @@
     "short_name": "AccessPak",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
+    "background_color": "#F4F6F8",
+    "theme_color": "#126B50",
     "description": "Discover place-specific accessibility information across Punjab.",
-    "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
         {

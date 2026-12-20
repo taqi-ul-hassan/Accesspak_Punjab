@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-20
 
+## 2026-12-20 web hosting release preparation
+
+Configured the existing Firebase Hosting site for a local-only Flutter web release, with single-page route rewrites and uncached HTML. The release build does not activate cloud accounts or write Firestore or Storage data. The map and directory remain usable without sign-in. Added a visible OpenStreetMap attribution link, corrected remaining reported-availability labels, fixed a narrow-phone map control overflow, and preserved direct venue paths captured at browser startup. An invalid direct venue path now presents a recovery screen rather than throwing.
+
+Verification: `flutter analyze --no-pub` passed; all 36 Flutter tests passed; `flutter build web --no-pub --no-wasm-dry-run` succeeded; Hosting emulator returned HTTP 200 for the root, a direct venue path, the bootstrap script, and the asset manifest. Browser automation showed the map, venue photo, and reported-status wording. A fresh direct `/venue/unknown` request retained that URL and displayed the recovery screen. No production rules or venue data were deployed. The public Hosting deployment result is recorded below after publishing.
+
+The published build is still a local-first subset. Shared Firestore synchronization, trusted evidence publication, full English/Urdu coverage, Android build/device checks, and assistive-technology validation remain open. Do not mark the complete platform finished based on Hosting deployment.
+
 ## 2026-12-20 local trust and community progress
 
 Legacy source phrases, report IDs, and local approval state no longer cause typed venue observations to be marked verified. Directory labels now say “reported available” or “reported unavailable” for legacy facts. The local review centre is limited to debug builds; cloud moderation remains a separate role-protected flow. Mapping achievements use approved records on the current device, and the existing contributor activity view provides a device-local ranking. These do not imply a shared leaderboard or venue certification. The design rationale is in `ADR_LOCAL_EVIDENCE_TRUST.md`.

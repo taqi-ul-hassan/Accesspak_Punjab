@@ -48,6 +48,53 @@ void main() {
   tearDownAll(() async {
     await Hive.close();
   });
+  testWidgets('unknown deep-linked place shows a recovery screen', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      Local(
+        urdu: false,
+        toggle: () {},
+        child: const MaterialApp(home: Details('missing-place')),
+      ),
+    );
+    await tester.pump();
+    expect(
+      find.text('This place is not in the current directory.'),
+      findsOneWidget,
+    );
+  });
+  testWidgets('startup retains the browser venue path', (tester) async {
+    await Db.box.put('onboardingDone', true);
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: AccessPak(initialBrowserLocation: '/venue/missing-place'),
+      ),
+    );
+    await tester.pump();
+    expect(
+      find.text('This place is not in the current directory.'),
+      findsOneWidget,
+    );
+  });
+  testWidgets('map controls fit a narrow phone', (tester) async {
+    tester.view.physicalSize = const Size(320, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        child: Local(
+          urdu: false,
+          toggle: () {},
+          child: const MaterialApp(home: HomeShell()),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('© OpenStreetMap contributors'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('search filters documented pilot places', (tester) async {
     tester.view.physicalSize = const Size(430, 1100);
     tester.view.devicePixelRatio = 1;

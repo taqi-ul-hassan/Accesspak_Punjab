@@ -156,53 +156,56 @@ class _GeoMapState extends ConsumerState<GeoMap> {
         ),
       ),
       const SizedBox(height: 8),
-      Row(
-        children: [
-          Expanded(
-            child: Card(
-              margin: EdgeInsets.zero,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: cities.contains(discovery.city)
-                        ? discovery.city
-                        : 'All cities',
-                    isExpanded: true,
-                    items: ['All cities', ...cities]
-                        .map(
-                          (name) =>
-                              DropdownMenuItem(value: name, child: Text(name)),
-                        )
-                        .toList(),
-                    onChanged: (value) => ref
-                        .read(discoveryProvider.notifier)
-                        .setCity(value ?? 'All cities'),
+      LayoutBuilder(
+        builder: (context, size) => Row(
+          children: [
+            Expanded(
+              child: Card(
+                margin: EdgeInsets.zero,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      value: cities.contains(discovery.city)
+                          ? discovery.city
+                          : 'All cities',
+                      isExpanded: true,
+                      items: ['All cities', ...cities]
+                          .map(
+                            (name) => DropdownMenuItem(
+                              value: name,
+                              child: Text(name),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (value) => ref
+                          .read(discoveryProvider.notifier)
+                          .setCity(value ?? 'All cities'),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
-          FilledButton.tonalIcon(
-            onPressed: () async {
-              final choice = await open<Set<String>>(
-                context,
-                FacilityFilters(selected: discovery.requiredFacilities),
-              );
-              if (choice != null && mounted) {
-                ref.read(discoveryProvider.notifier).setFacilities(choice);
-              }
-            },
-            icon: const Icon(Icons.tune),
-            label: Text('Filters ${discovery.requiredFacilities.length}'),
-          ),
-          IconButton(
-            tooltip: 'Open list',
-            onPressed: () => open(context, const Explore()),
-            icon: const Icon(Icons.view_list),
-          ),
-        ],
+            const SizedBox(width: 8),
+            if (size.maxWidth < 380)
+              IconButton(
+                tooltip: 'Filters ${discovery.requiredFacilities.length}',
+                onPressed: () => openFacilityFilters(context, discovery),
+                icon: const Icon(Icons.tune),
+              )
+            else
+              FilledButton.tonalIcon(
+                onPressed: () => openFacilityFilters(context, discovery),
+                icon: const Icon(Icons.tune),
+                label: Text('Filters ${discovery.requiredFacilities.length}'),
+              ),
+            IconButton(
+              tooltip: 'Open list',
+              onPressed: () => open(context, const Explore()),
+              icon: const Icon(Icons.view_list),
+            ),
+          ],
+        ),
       ),
       Wrap(
         spacing: 8,
@@ -232,10 +235,28 @@ class _GeoMapState extends ConsumerState<GeoMap> {
             icon: const Icon(Icons.near_me_outlined, size: 18),
             label: const Text('Nearby'),
           ),
+          TextButton(
+            onPressed: () =>
+                launchUrl(Uri.parse('https://www.openstreetmap.org/copyright')),
+            child: const Text('© OpenStreetMap contributors'),
+          ),
         ],
       ),
     ],
   );
+
+  Future<void> openFacilityFilters(
+    BuildContext context,
+    DiscoveryState discovery,
+  ) async {
+    final choice = await open<Set<String>>(
+      context,
+      FacilityFilters(selected: discovery.requiredFacilities),
+    );
+    if (choice != null && mounted) {
+      ref.read(discoveryProvider.notifier).setFacilities(choice);
+    }
+  }
 
   Widget map(
     BuildContext context,
@@ -392,10 +413,10 @@ class _GeoMapState extends ConsumerState<GeoMap> {
                   spacing: 12,
                   children: [
                     Text(
-                      '$available available',
+                      '$available reported available',
                       style: const TextStyle(color: green),
                     ),
-                    if (unknown > 0) Text('$unknown unverified'),
+                    if (unknown > 0) Text('$unknown unknown'),
                   ],
                 ),
                 const SizedBox(height: 4),

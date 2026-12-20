@@ -25,10 +25,25 @@
   "storage": {
     "rules": "storage.rules"
   },
+  "hosting": {
+    "site": "accesspak",
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {"source": "**", "destination": "/index.html"}
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [{"key": "Cache-Control", "value": "no-cache"}]
+      }
+    ]
+  },
   "emulators": {
     "auth": {"port": 9099},
     "firestore": {"port": 8080},
     "storage": {"port": 9199},
+    "hosting": {"port": 5000},
     "ui": {"enabled": false}
   }
 }

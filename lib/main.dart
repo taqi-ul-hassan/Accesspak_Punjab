@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:flutter_map/flutter_map.dart';
@@ -16,6 +17,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'localization.dart';
+import 'app/browser_initial_location_stub.dart'
+    if (dart.library.js_interop) 'app/browser_initial_location_web.dart';
 
 import 'features/directory/domain/observation.dart';
 import 'app/navigation.dart';
@@ -111,12 +114,19 @@ Future<String> saveCommunityReview(String venueId, String body) async {
 }
 
 void main() async {
+  final initialBrowserLocation = browserInitialLocation();
+  if (kIsWeb) usePathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: AccessPakBootstrap()));
+  runApp(
+    ProviderScope(
+      child: AccessPakBootstrap(initialBrowserLocation: initialBrowserLocation),
+    ),
+  );
 }
 
 class AccessPakBootstrap extends StatefulWidget {
-  const AccessPakBootstrap({super.key});
+  const AccessPakBootstrap({super.key, this.initialBrowserLocation});
+  final String? initialBrowserLocation;
 
   @override
   State<AccessPakBootstrap> createState() => _AccessPakBootstrapState();
@@ -196,13 +206,14 @@ class _AccessPakBootstrapState extends State<AccessPakBootstrap> {
           ),
         );
       }
-      return const AccessPak();
+      return AccessPak(initialBrowserLocation: widget.initialBrowserLocation);
     },
   );
 }
 
 class AccessPak extends StatefulWidget {
-  const AccessPak({super.key});
+  const AccessPak({super.key, this.initialBrowserLocation});
+  final String? initialBrowserLocation;
   @override
   State<AccessPak> createState() => _AccessPak();
 }
@@ -210,13 +221,15 @@ class AccessPak extends StatefulWidget {
 class _AccessPak extends State<AccessPak> {
   bool urdu = Db.box.get('urdu', defaultValue: false) as bool;
   bool entered = Db.box.get('onboardingDone', defaultValue: false) as bool;
+  String? pendingDeepLink;
 
   late final AuthRepository auth = FirebaseRuntime.mode == CloudMode.localOnly
       ? UnconfiguredAuthRepository()
       : FirebaseAccountRepository(FirebaseAuth.instance);
 
   late final GoRouter router = GoRouter(
-    initialLocation: entered ? '/' : '/welcome',
+    initialLocation:
+        widget.initialBrowserLocation ?? (entered ? '/' : '/welcome'),
     routes: [
       GoRoute(
         path: '/welcome',
@@ -279,7 +292,10 @@ class _AccessPak extends State<AccessPak> {
       ),
     ],
     redirect: (context, state) {
-      if (!entered && state.matchedLocation != '/welcome') return '/welcome';
+      if (!entered && state.matchedLocation != '/welcome') {
+        pendingDeepLink = state.uri.toString();
+        return '/welcome';
+      }
       if (entered && state.matchedLocation == '/welcome') return '/';
       return null;
     },
@@ -294,7 +310,9 @@ class _AccessPak extends State<AccessPak> {
   void enterDirectory() {
     Db.box.put('onboardingDone', true);
     setState(() => entered = true);
-    router.go('/');
+    final destination = pendingDeepLink ?? '/';
+    pendingDeepLink = null;
+    router.go(destination);
   }
 
   void selectLanguage(String language) {

@@ -9,7 +9,27 @@ class Details extends StatelessWidget {
     body: ValueListenableBuilder<Box>(
       valueListenable: Db.box.listenable(),
       builder: (_, _, _) {
-        final p = Db.places.firstWhere((x) => x['id'] == id);
+        final p = Db.places.where((x) => x['id'] == id).firstOrNull;
+        if (p == null) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.location_off_outlined, size: 48),
+                  const SizedBox(height: 12),
+                  const Text('This place is not in the current directory.'),
+                  const SizedBox(height: 12),
+                  TextButton(
+                    onPressed: () => c.go('/'),
+                    child: const Text('Explore places'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
         final facts = Map<String, dynamic>.from(p['facilities'] as Map);
         final checklist = checklistFor(p);
         final counts = checklistStatusCounts(p);
