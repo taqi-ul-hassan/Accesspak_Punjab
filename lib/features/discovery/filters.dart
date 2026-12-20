@@ -19,7 +19,7 @@ class _FacilityFiltersState extends State<FacilityFilters> {
       ),
       const SizedBox(height: 12),
       const Text(
-        'Each check applies only to matching venue types. Only confirmed available results match.',
+        'Each check applies only to matching venue types. Results include places where the facility is reported available; check the evidence before travel.',
       ),
       const SizedBox(height: 16),
       ...facilities.map(

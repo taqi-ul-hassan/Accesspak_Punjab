@@ -55,6 +55,14 @@ class CommunityScreen extends StatelessWidget {
           ),
         ),
         ListTile(
+          leading: const Icon(Icons.emoji_events_outlined),
+          title: const Text('Mapping achievements'),
+          onTap: () => open(
+            context,
+            MappingAchievementsScreen(readReports: () => Db.reports),
+          ),
+        ),
+        ListTile(
           leading: const Icon(Icons.insights_outlined),
           title: const Text('Mapping progress'),
           onTap: () => open(

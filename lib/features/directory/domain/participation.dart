@@ -82,7 +82,8 @@ class Report {
       'draft' => SubmissionState.draft,
       _ => SubmissionState.pending,
     };
-    // Submitted status is not approved venue evidence until moderation completes.
+    // A legacy or restored map is not a trusted moderation record, even when
+    // its state field says approved. Cloud adapters must enforce authorization.
     final observation = FeatureObservation.fromLegacy(feature, record);
     return Report(
       id: id,
@@ -91,13 +92,11 @@ class Report {
       observation: FeatureObservation(
         feature: feature,
         availability: observation.availability,
-        verification:
-            state == SubmissionState.approved &&
-                observation.verification != Verification.scenario
-            ? Verification.verified
-            : observation.verification == Verification.scenario
+        verification: observation.verification == Verification.scenario
             ? Verification.scenario
-            : Verification.submitted,
+            : state == SubmissionState.pending
+            ? Verification.submitted
+            : Verification.unknown,
         source: observation.source,
         observedOn: observation.observedOn,
         reportId: id,

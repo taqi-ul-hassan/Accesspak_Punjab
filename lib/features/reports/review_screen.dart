@@ -4,79 +4,85 @@ class ReportsScreen extends StatelessWidget {
   const ReportsScreen({super.key, this.review = false});
   final bool review;
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<Box>(
-    valueListenable: Db.box.listenable(),
-    builder: (_, _, _) {
-      final reports = Db.reports.reversed.toList();
-      return PageFrame(
-        title: review
-            ? 'Review centre'
-            : text(context, 'My reports', 'میری رپورٹس'),
-        actions: [
-          IconButton(
-            tooltip: 'Help',
-            onPressed: () => open(context, const HelpScreen()),
-            icon: const Icon(Icons.help_outline),
+  Widget build(BuildContext context) => review && !kDebugMode
+      ? const Scaffold(
+          body: Center(
+            child: Text('Local review is unavailable in this build.'),
           ),
-        ],
-        children: [
-          Text(
-            review
-                ? 'Review observations before publishing a facility update.'
-                : 'Track the information you contribute on this device.',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 18),
-          Wrap(
-            spacing: 18,
-            runSpacing: 8,
-            children: ['pending', 'approved', 'rejected']
-                .map(
-                  (state) => Text(
-                    '${reports.where((r) => r['state'] == state).length} ${state.toUpperCase()}',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+        )
+      : ValueListenableBuilder<Box>(
+          valueListenable: Db.box.listenable(),
+          builder: (_, _, _) {
+            final reports = Db.reports.reversed.toList();
+            return PageFrame(
+              title: review
+                  ? 'Review centre'
+                  : text(context, 'My reports', 'میری رپورٹس'),
+              actions: [
+                IconButton(
+                  tooltip: 'Help',
+                  onPressed: () => open(context, const HelpScreen()),
+                  icon: const Icon(Icons.help_outline),
+                ),
+              ],
+              children: [
+                Text(
+                  review
+                      ? 'Review observations before publishing a facility update.'
+                      : 'Track the information you contribute on this device.',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 18),
+                Wrap(
+                  spacing: 18,
+                  runSpacing: 8,
+                  children: ['pending', 'approved', 'rejected']
+                      .map(
+                        (state) => Text(
+                          '${reports.where((r) => r['state'] == state).length} ${state.toUpperCase()}',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      )
+                      .toList(),
+                ),
+                if (reports.isEmpty)
+                  const EmptyPanel(
+                    icon: Icons.assignment_outlined,
+                    title: 'Your observations belong here',
+                    body: 'Open a place and submit an observation. Your report and review status will appear here.',
                   ),
-                )
-                .toList(),
-          ),
-          if (reports.isEmpty)
-            const EmptyPanel(
-              icon: Icons.assignment_outlined,
-              title: 'Your observations belong here',
-              body: 'Open a place and submit an observation. Your report and review status will appear here.',
-            ),
-          ...reports.map(
-            (report) => Card(
-              child: ListTile(
-                contentPadding: const EdgeInsets.all(16),
-                leading: Icon(
-                  report['state'] == 'approved'
-                      ? Icons.task_alt
-                      : report['state'] == 'rejected'
-                      ? Icons.cancel_outlined
-                      : Icons.schedule,
-                  color: green,
-                ),
-                title: Text(placeName(report['placeId'] as String)),
-                subtitle: Text(
-                  '${report['facility']}\n${report['state']} · ${report['date']}',
-                ),
-                isThreeLine: true,
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => open(
-                  context,
-                  ReportDetailsScreen(
-                    id: report['id'] as String,
-                    review: review,
+                ...reports.map(
+                  (report) => Card(
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(16),
+                      leading: Icon(
+                        report['state'] == 'approved'
+                            ? Icons.task_alt
+                            : report['state'] == 'rejected'
+                            ? Icons.cancel_outlined
+                            : Icons.schedule,
+                        color: green,
+                      ),
+                      title: Text(placeName(report['placeId'] as String)),
+                      subtitle: Text(
+                        '${report['facility']}\n${report['state']} · ${report['date']}',
+                      ),
+                      isThreeLine: true,
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => open(
+                        context,
+                        ReportDetailsScreen(
+                          id: report['id'] as String,
+                          review: review,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
-        ],
-      );
-    },
-  );
+              ],
+            );
+          },
+        );
 }
 
 class ReportDetailsScreen extends StatefulWidget {
@@ -97,6 +103,10 @@ class _ReportDetailsState extends State<ReportDetailsScreen> {
   }
 
   Future<void> decide(bool approve) async {
+    if (!kDebugMode) {
+      message(context, 'Local review is unavailable in this build.');
+      return;
+    }
     if (!approve && reason.text.trim().isEmpty) {
       message(context, 'Enter a reason for rejection.');
       return;
@@ -189,7 +199,7 @@ class _ReportDetailsState extends State<ReportDetailsScreen> {
         ),
         if (report['photoData'] != null)
           PhotoView(data: report['photoData'] as String),
-        if (widget.review && report['state'] == 'pending') ...[
+        if (kDebugMode && widget.review && report['state'] == 'pending') ...[
           const SizedBox(height: 16),
           TextField(
             controller: reason,

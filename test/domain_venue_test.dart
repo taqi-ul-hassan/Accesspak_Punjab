@@ -49,6 +49,33 @@ void main() {
     expect(report.state, SubmissionState.pending);
   });
 
+  test('legacy source words and report ID cannot assert verification', () {
+    final venue = Venue.fromLegacy({
+      'id': 'v1',
+      'name': 'Example',
+      'facilities': {
+        'Ramp': {
+          'status': 'Confirmed available',
+          'source': 'on-site verification',
+          'reportId': 'locally-approved',
+        },
+      },
+    });
+    expect(
+      venue.assessment.features['Ramp']!.verification,
+      Verification.unknown,
+    );
+    final report = Report.fromLegacy({
+      'id': 'locally-approved',
+      'placeId': 'v1',
+      'facility': 'Ramp',
+      'state': 'approved',
+      'status': 'Confirmed available',
+      'source': 'on-site verification',
+    });
+    expect(report.observation.verification, Verification.unknown);
+  });
+
   test('legacy report requires IDs and feature', () {
     expect(
       () => Report.fromLegacy({'id': 'r1', 'placeId': 'v1'}),

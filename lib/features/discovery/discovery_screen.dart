@@ -419,7 +419,7 @@ class PlaceTile extends StatelessWidget {
                         ),
                         const Spacer(),
                         Icon(
-                          Icons.verified_rounded,
+                          Icons.fact_check_outlined,
                           size: 15,
                           color: known == checklist.length
                               ? green
@@ -427,7 +427,7 @@ class PlaceTile extends StatelessWidget {
                         ),
                         const SizedBox(width: 3),
                         Text(
-                          '$known/${checklist.length} checked',
+                          '$known/${checklist.length} reported',
                           style: TextStyle(
                             fontSize: 11,
                             color: Theme.of(c).colorScheme.onSurfaceVariant,
@@ -477,12 +477,12 @@ class PlaceTile extends StatelessWidget {
                       children: [
                         if (counts['available']! > 0)
                           _AccessTag(
-                            '${counts['available']} available',
+                            '${counts['available']} reported available',
                             color: green,
                           ),
                         if (counts['unavailable']! > 0)
                           _AccessTag(
-                            '${counts['unavailable']} unavailable',
+                            '${counts['unavailable']} reported unavailable',
                             color: Colors.red.shade700,
                           ),
                         if (counts['pending']! > 0)
@@ -585,7 +585,7 @@ class _ChecklistOverview extends StatelessWidget {
                 ),
               ),
               Text(
-                '$checked of $total checked',
+                '$checked of $total reported',
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   fontSize: 11,
@@ -611,9 +611,13 @@ class _ChecklistOverview extends StatelessWidget {
             spacing: 18,
             runSpacing: 10,
             children: [
-              _ChecklistMetric('Available', counts['available']!, green),
               _ChecklistMetric(
-                'Unavailable',
+                'Reported available',
+                counts['available']!,
+                green,
+              ),
+              _ChecklistMetric(
+                'Reported unavailable',
                 counts['unavailable']!,
                 Colors.red.shade700,
               ),

@@ -60,14 +60,10 @@ class FeatureObservation {
             'Not applicable' => Availability.notApplicable,
             _ => Availability.unknown,
           };
-    // A status label alone never establishes verification.
+    // Legacy maps and source descriptions are untrusted. A caller that has
+    // checked an approved server record must construct a verified observation.
     final verification = scenario
         ? Verification.scenario
-        : record['reportId'] != null ||
-              (source?.toLowerCase().contains('on-site verification') ??
-                  false) ||
-              (source?.toLowerCase().contains('field inspection') ?? false)
-        ? Verification.verified
         : Verification.unknown;
     return FeatureObservation(
       feature: feature,

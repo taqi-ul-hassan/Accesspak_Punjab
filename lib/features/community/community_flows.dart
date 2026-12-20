@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'achievement_rules.dart';
+
 typedef LocalRecords = List<Map<String, dynamic>> Function();
 
 class CommunityReviewsScreen extends StatelessWidget {
@@ -150,6 +152,42 @@ class ContributorActivityScreen extends StatelessWidget {
                 ),
               ),
             ),
+    );
+  }
+}
+
+class MappingAchievementsScreen extends StatelessWidget {
+  const MappingAchievementsScreen({super.key, required this.readReports});
+  final LocalRecords readReports;
+
+  @override
+  Widget build(BuildContext context) {
+    final achievements = mappingAchievements(readReports());
+    return Scaffold(
+      appBar: AppBar(title: const Text('Mapping achievements')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const Text(
+            'Progress is based on approved records stored on this device. '
+            'It is not a certification of any place.',
+          ),
+          const SizedBox(height: 16),
+          for (final achievement in achievements)
+            Card(
+              child: ListTile(
+                leading: Icon(
+                  achievement.unlocked
+                      ? Icons.emoji_events_outlined
+                      : Icons.lock_outline,
+                ),
+                title: Text(achievement.title),
+                subtitle: Text(achievement.description),
+                trailing: Text(achievement.unlocked ? 'Earned' : 'In progress'),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

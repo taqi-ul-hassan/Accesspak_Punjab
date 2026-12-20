@@ -11,8 +11,8 @@ Future<void> toggleSaved(String id) async {
 }
 
 String statusLabel(String? status) => switch (status) {
-  'Confirmed available' => 'Available',
-  'Confirmed unavailable' => 'Unavailable',
+  'Confirmed available' => 'Reported available',
+  'Confirmed unavailable' => 'Reported unavailable',
   'Not applicable' => 'Not applicable',
   _ => 'Unverified',
 };

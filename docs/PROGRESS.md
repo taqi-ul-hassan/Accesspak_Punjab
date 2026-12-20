@@ -1,6 +1,16 @@
 # Implementation progress
 
-Last updated: 2026-12-18
+Last updated: 2026-12-20
+
+## 2026-12-20 local trust and community progress
+
+Legacy source phrases, report IDs, and local approval state no longer cause typed venue observations to be marked verified. Directory labels now say “reported available” or “reported unavailable” for legacy facts. The local review centre is limited to debug builds; cloud moderation remains a separate role-protected flow. Mapping achievements use approved records on the current device, and the existing contributor activity view provides a device-local ranking. These do not imply a shared leaderboard or venue certification. The design rationale is in `ADR_LOCAL_EVIDENCE_TRUST.md`.
+
+The user authorized continued development and GitHub updates without a separate development-project approval. Emulator testing remains the default for backend changes. Real place-specific evidence still cannot be manufactured from reference images or directory listings. Full cloud synchronization, account-linked progress, localization, device accessibility validation, and release readiness remain open.
+
+Verification on this source state: changed Dart files formatted; `dart analyze lib test` and `flutter analyze --no-pub` passed; all 33 Flutter tests passed, including a new legacy-trust regression and achievement-rule test; `flutter build web --no-pub --no-wasm-dry-run` succeeded. No cloud rules or data were deployed.
+
+An in-app browser smoke attempt timed out while opening the locally served build, so this milestone does not claim a visual browser pass. The Android debug build reached Gradle plugin compilation but did not finish within the allotted time and was stopped; Android build success is not claimed. Gradle reported future Kotlin plugin compatibility warnings for `file_picker` and older Java source/target warnings. Assistive-technology review remains outstanding.
 
 ## 2026-12-18 integration checkpoint
 

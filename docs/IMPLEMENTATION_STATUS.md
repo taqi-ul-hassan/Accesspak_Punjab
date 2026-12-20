@@ -1,8 +1,8 @@
 # Implementation status
 
-Updated 2026-12-18. Status describes the active application. IN PROGRESS means a usable subset exists and the full specification remains open. No screen has complete backend, localization, accessibility, and test evidence.
+Updated 2026-12-20. Status describes the active application. IN PROGRESS means a usable subset exists and the full specification remains open. No screen has complete backend, localization, accessibility, and test evidence.
 
-The business and administration flows have Firestore adapters and emulator-tested authorization rules, but remain opt-in and require trusted accounts. The per-row backend cells below are conservative acceptance statuses, not an indication that no repository code exists. The leaderboard and badges still have no active screen.
+The business and administration flows have Firestore adapters and emulator-tested authorization rules, but remain opt-in and require trusted accounts. The per-row backend cells below are conservative acceptance statuses, not an indication that no repository code exists. Contributor ranking and achievement progress use approved records on the current device only; shared community progress remains open.
 
 | ID | Screen | Route or presentation | Source | UI | Backend | Validation | Localization | Accessibility | Test | Known issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -44,8 +44,8 @@ The business and administration flows have Firestore adapters and emulator-teste
 | 36 | Write a review | Integrated flow | lib/features/community/community_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
 | 37 | Report incorrect information | Existing route or widget | lib/features/reports/reports_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Existing local workflow covers a subset. Cloud and full UX requirements pending. |
 | 38 | Community home | Home tab | lib/features/community/community_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Displays approved observations from this device and opens report details. Shared community feed pending. |
-| 39 | Contributor leaderboard | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Requires a reliable shared contribution dataset and privacy design. |
-| 40 | Achievements and badges | Planned | — | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | Requires defined award rules and account-linked progress. |
+| 39 | Contributor leaderboard | Community flow | lib/features/community/community_flows.dart | IN PROGRESS | NOT STARTED | IN PROGRESS | NOT STARTED | IN PROGRESS | IN PROGRESS | Ranks attributed approved observations on this device only. Shared ranking and privacy design remain open. |
+| 40 | Achievements and badges | Community flow | lib/features/community/community_flows.dart | IN PROGRESS | NOT STARTED | IN PROGRESS | NOT STARTED | IN PROGRESS | IN PROGRESS | Device-local milestones use approved records; account-linked awards remain open. |
 | 41 | Accessibility mapping guide | Integrated flow | lib/features/community/community_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.
 | 42 | User profile | Home tab | lib/features/profile/profile_screen.dart | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | IN PROGRESS | Opens saved places, reports, settings, and backup. Cloud account profile pending. |
 | 43 | Edit profile | Integrated flow | lib/features/profile/profile_flows.dart | IN PROGRESS | NOT STARTED | NOT STARTED | NOT STARTED | NOT STARTED | IN PROGRESS | A local or restricted workflow exists. Full cloud integration, localization, accessibility, and device validation remain open.

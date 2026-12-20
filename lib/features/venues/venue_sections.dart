@@ -125,12 +125,16 @@ class _ObservationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final (label, icon, color) = switch (observation.availability) {
       Availability.available => (
-        'Available',
+        observation.verification == Verification.verified
+            ? 'Available'
+            : 'Reported available',
         Icons.check_circle_outline,
         Colors.green.shade700,
       ),
       Availability.unavailable => (
-        'Unavailable',
+        observation.verification == Verification.verified
+            ? 'Unavailable'
+            : 'Reported unavailable',
         Icons.cancel_outlined,
         Colors.red.shade700,
       ),

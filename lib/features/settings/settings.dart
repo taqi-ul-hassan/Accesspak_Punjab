@@ -48,13 +48,14 @@ class SettingsScreen extends StatelessWidget {
         'Keep a portable copy of your records',
         const BackupScreen(),
       ),
-      settingsLink(
-        context,
-        Icons.fact_check_outlined,
-        'Review centre',
-        'Approve or reject local reports',
-        const ReportsScreen(review: true),
-      ),
+      if (kDebugMode)
+        settingsLink(
+          context,
+          Icons.fact_check_outlined,
+          'Local review centre',
+          'Development-only decisions on this device',
+          const ReportsScreen(review: true),
+        ),
       settingsLink(
         context,
         Icons.help_outline,
